@@ -1,6 +1,6 @@
 # PluginUpdateChecker
 
-**PluginUpdateChecker** is a small library for Spigot/Paper plugin authors. Add it to your plugin, shade and relocate it, then call it from `onEnable` (or elsewhere) to compare your plugin’s version to a remote "latest" string and optionally notify the console and players.
+**PluginUpdateChecker** is a small library for Spigot/Paper plugin developers. Add it to your plugin, shade and relocate it, then call it from `onEnable` (or elsewhere) to compare your plugin’s version to a remote "latest" string and optionally notify the console and players.
 
 - **Not a plugin** - there is no `plugin.yml`; it is code you embed.
 - **Threading** - fetches run async; events and Bukkit-facing callbacks run sync on the main thread.
