@@ -19,6 +19,6 @@ Built-in HTTP uses `HttpURLConnection` with the User-Agent and connect timeout y
 
 # Static helper
 
-- `PluginUpdateChecker.isRemoteVersionNewer(String installed, String remote)` — `true` only if `remote` compares **strictly** newer than `installed`.
+- `PluginUpdateChecker.isRemoteVersionNewer(String installed, String remote)` - `true` only if `remote` compares **strictly** newer than `installed`.
 
 Equivalent logic: `VersionCompare.isRemoteNewerThanInstalled`.
