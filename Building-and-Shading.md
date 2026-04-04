@@ -1,4 +1,8 @@
-# Build this library
+This page covers **Maven** and **Gradle** host projects. The library itself is built with Maven, but you can use either tool when shading into your plugin.
+
+---
+
+# Build this library (from this repo)
 
 From the PluginUpdateChecker repository:
 
@@ -8,7 +12,7 @@ mvn clean package
 
 The JAR is `target/plugin-update-checker-<version>.jar`.
 
-To install into your local Maven repository so other projects resolve it by coordinates:
+To install into your **local Maven repository** so Gradle or Maven can resolve `com.failprooftech:plugin-update-checker`:
 
 ```bash
 mvn clean install
@@ -16,9 +20,13 @@ mvn clean install
 
 You can also use `mvn install:install-file` with the built JAR, or publish to Nexus / GitHub Packages.
 
-# Depend on the library from your plugin
+---
 
-In your plugin’s `pom.xml` (adjust `version` to match this project):
+# Add the dependency to your plugin
+
+Adjust `version` to match this project (`pom.xml`).
+
+## Maven (`pom.xml`)
 
 ```xml
 <dependency>
@@ -28,13 +36,67 @@ In your plugin’s `pom.xml` (adjust `version` to match this project):
 </dependency>
 ```
 
-If you only drop the JAR into `libs/`, you still need to **shade** it into your plugin artifact; a normal Maven dependency is easier to manage.
+## Gradle (`build.gradle` — Groovy DSL)
 
-## Shade and relocate (Maven Shade Plugin)
+Point `repositories` at wherever the artifact lives (e.g. `mavenCentral()` when published, or `mavenLocal()` after `mvn install` on your machine):
 
-Produce one fat JAR (or otherwise bundle this library) and **relocate** the package so two plugins on the same server do not load duplicate classes under the same name.
+```gradle
+repositories {
+    mavenCentral()
+    // After: mvn install in PluginUpdateChecker
+    mavenLocal()
+    maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
+}
 
-Example (plugin versions are examples — use current releases):
+dependencies {
+    compileOnly 'org.spigotmc:spigot-api:1.20.4-R0.1-SNAPSHOT'
+    implementation 'com.failprooftech:plugin-update-checker:1.0.0'
+}
+```
+
+- **`compileOnly`** for `spigot-api` — same idea as Maven `provided`: the server supplies it; do **not** bundle it in your fat JAR.
+- **`implementation`** for PluginUpdateChecker — this and its transitive runtime deps (`gson`, `maven-artifact`) should end up **inside** your shaded plugin JAR.
+
+## Gradle (`build.gradle.kts` — Kotlin DSL)
+
+```kotlin
+repositories {
+    mavenCentral()
+    mavenLocal()
+    maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
+}
+
+dependencies {
+    compileOnly("org.spigotmc:spigot-api:1.20.4-R0.1-SNAPSHOT")
+    implementation("com.failprooftech:plugin-update-checker:1.0.0")
+}
+```
+
+## JAR on disk (no Maven coordinates)
+
+If you only have `plugin-update-checker-1.0.0.jar` in `libs/`:
+
+```gradle
+dependencies {
+    implementation files('libs/plugin-update-checker-1.0.0.jar')
+}
+```
+
+Gradle will **not** pull transitive dependencies from that file alone. Add `gson` and `maven-artifact` explicitly with `implementation`, or build/install the library with Maven so you can use `implementation 'com.failprooftech:plugin-update-checker:…'` instead.
+
+---
+
+# Shade and relocate
+
+Produce **one** plugin JAR that contains this library (and embeddable deps) under **relocated** package names so two plugins do not clash on the same classpath.
+
+Replace `your.plugin.lib.updatechecker` (and the other shaded prefixes) with something **unique to your plugin**, e.g. `com.myname.myplugin.lib.updatechecker`.
+
+After shading, **import the relocated packages** in your Java code.
+
+## Maven (Shade Plugin)
+
+Example (versions are examples — use current releases):
 
 ```xml
 <plugin>
@@ -77,10 +139,63 @@ Example (plugin versions are examples — use current releases):
 </plugin>
 ```
 
-Replace `your.plugin.lib.updatechecker` (and the other shaded patterns) with a prefix **unique to your plugin** (for example `com.myname.myplugin.lib.updatechecker`).
+## Gradle (Shadow plugin)
 
-After shading, **import the relocated package** in your Java sources. The library logs a one-time warning if classes remain in the default `com.failprooftech.pluginupdatechecker` package (meaning relocation was skipped).
+Gradle does not ship shading; use the **[Gradle Shadow](https://gradleup.com/shadow/)** plugin (actively maintained fork of the classic Shadow plugin). Pick a **plugin version compatible with your Gradle version** from the [Gradle Plugin Portal entry](https://plugins.gradle.org/plugin/com.gradleup.shadow) (or search for `shadow` if the id changes).
 
-# Spigot API stays `provided`
+**1. Apply the plugin** at the top of `build.gradle`:
 
-Do **not** shade `spigot-api` into your plugin JAR. Keep it `provided` on the server. Embed this library and, if needed, its small transitive pieces (`gson`, `maven-artifact`) via shade.
+```gradle
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '8.3.5'  // replace with a current version from plugins.gradle.org
+}
+```
+
+**2. Configure `shadowJar`** — merge dependencies into the plugin JAR, strip the classifier so the output is your normal plugin artifact (adjust to match how you name/upload your build), and **relocate** packages:
+
+```gradle
+shadowJar {
+    archiveClassifier.set('')   // empty = main jar name without '-all' suffix; or set to 'reobf' if your toolchain expects it
+
+    relocate 'com.failprooftech.pluginupdatechecker', 'your.plugin.lib.updatechecker'
+    relocate 'com.google.gson', 'your.plugin.lib.gson'
+    relocate 'org.apache.maven.artifact', 'your.plugin.lib.maven.artifact'
+}
+
+tasks.build.dependsOn tasks.shadowJar
+```
+
+**3. Kotlin DSL (`build.gradle.kts`)** — same idea:
+
+```kotlin
+plugins {
+    java
+    id("com.gradleup.shadow") version "8.3.5"  // replace with a current version from plugins.gradle.org
+}
+
+tasks.shadowJar {
+    archiveClassifier.set("")
+    relocate("com.failprooftech.pluginupdatechecker", "your.plugin.lib.updatechecker")
+    relocate("com.google.gson", "your.plugin.lib.gson")
+    relocate("org.apache.maven.artifact", "your.plugin.lib.maven.artifact")
+}
+
+tasks.build { dependsOn(tasks.shadowJar) }
+```
+
+Because **`spigot-api` is `compileOnly`**, Shadow does not bundle it into the fat JAR — same rule as Maven: only embed PluginUpdateChecker and its small transitive libs, not the server API.
+
+If your project already uses another fat-JAR or remapping step (e.g. some Paperweight setups), follow that tool’s docs but keep the same **relocation patterns** as above.
+
+---
+
+# Spigot API stays `provided` / `compileOnly`
+
+Do **not** shade `spigot-api` into your plugin JAR. On Maven use `provided`; on Gradle use `compileOnly`. Embed PluginUpdateChecker and, when shading, include `gson` and `maven-artifact` under relocated packages as shown.
+
+---
+
+# Relocation guard
+
+The library logs a one-time warning if classes remain in `com.failprooftech.pluginupdatechecker` (relocation was skipped). Successful relocation removes that package from your final artifact.
