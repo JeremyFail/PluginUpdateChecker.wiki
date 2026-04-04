@@ -8,10 +8,10 @@
 
 ## Wiki pages (detailed docs)
 
-1. [Building and shading](wiki-Building-and-shading.md) - `mvn package`, dependency, Maven Shade, relocation.
-2. [Version sources and comparison](wiki-Version-sources-and-comparison.md) - GitHub, plain URL, custom supplier; Maven-style compare.
-3. [Running checks, scheduler, HTTP](wiki-Checks-scheduler-and-HTTP.md) - `checkNow`, repeating schedule, User-Agent, timeouts.
-4. [Events, callbacks, notifications](wiki-Events-callbacks-notifications.md) - `PluginUpdateCheckEvent`, success/failure hooks, console/player output, join notices.
-5. [Links, state, relocation, types](wiki-Links-state-and-types.md) - download URLs, getters, relocation warning, chat stack, package list.
+1. [Building and shading](Building-and-Shading) - `mvn package`, dependency, Maven Shade, relocation.
+2. [Version sources and comparison](Version-Sources-and-Comparison) - GitHub, plain URL, custom supplier; Maven-style compare.
+3. [Running checks, scheduler, HTTP](Checks-Scheduler-and-HTTP) - `checkNow`, repeating schedule, User-Agent, timeouts.
+4. [Events, callbacks, notifications](Events-Callbacks-Notifications.md) - `PluginUpdateCheckEvent`, success/failure hooks, console/player output, join notices.
+5. [Links, state, relocation, types](Links-State-and-Types.md) - download URLs, getters, relocation warning, chat stack, package list.
 
 > **Note:** When this content is pasted into the GitHub Wiki, update the links above to point to your wiki pages (or use wiki sidebar navigation instead of relative `.md` links).
