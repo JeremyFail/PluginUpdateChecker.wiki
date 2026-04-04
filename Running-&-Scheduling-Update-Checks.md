@@ -1,6 +1,4 @@
-# Running checks, scheduler, HTTP / User-Agent
-
-## Running checks
+# Running & Scheduling Update Checks
 
 | Method | Behavior |
 |--------|----------|
@@ -11,11 +9,11 @@
 
 Async work uses the server scheduler; results, `PluginUpdateCheckEvent`, and callbacks run **synchronously** on the main thread.
 
-## Scheduler reuse
+# Scheduler reuse
 
 `getScheduler()` returns `UpdateScheduler`: `runAsync`, `runSync`, `runSyncRepeating`, `cancelTask`, backed by your plugin’s `BukkitScheduler`. Use it if you want other work to follow the same async/sync rules as the checker.
 
-## HTTP / User-Agent
+# HTTP / User-Agent
 
 - **Default User-Agent** (if you do not set a full override): `PluginUpdateChecker/<VERSION> (<plugin>/<version>; Minecraft/...; Bukkit/...; optional paid; optional uid/...; plus extra segments from `UserAgentBuilder`).
 - `setUserAgent(String)` — full override; `null` or empty restores default composition.
