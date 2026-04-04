@@ -6,7 +6,7 @@
 - **Threading** - fetches run async; events and Bukkit-facing callbacks run sync on the main thread.
 - **Issues & releases** - [Issues](https://github.com/JeremyFail/PluginUpdateChecker/issues) · [Releases](https://github.com/JeremyFail/PluginUpdateChecker/releases)
 
-## Wiki pages (detailed docs)
+## Documentation
 
 1. [Building and shading](Building-and-Shading) - `mvn package`, dependency, Maven Shade, relocation.
 2. [Version sources and comparison](Version-Sources-and-Comparison) - GitHub, plain URL, custom supplier; Maven-style compare.
