@@ -13,5 +13,3 @@
 3. [Running checks, scheduler, HTTP](Running-&-Scheduling-Update-Checks) - `checkNow`, repeating schedule, User-Agent, timeouts.
 4. [Events, callbacks, notifications](Events,-Callbacks,-and-Notifications) - `PluginUpdateCheckEvent`, success/failure hooks, console/player output, join notices.
 5. [Links, state, relocation, types](Links-State-and-Types.md) - download URLs, getters, relocation warning, chat stack, package list.
-
-> **Note:** When this content is pasted into the GitHub Wiki, update the links above to point to your wiki pages (or use wiki sidebar navigation instead of relative `.md` links).
