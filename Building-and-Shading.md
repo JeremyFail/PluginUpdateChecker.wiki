@@ -36,7 +36,7 @@ Adjust `version` to match this project (`pom.xml`).
 </dependency>
 ```
 
-## Gradle (`build.gradle` — Groovy DSL)
+## Gradle (`build.gradle` - Groovy DSL)
 
 Point `repositories` at wherever the artifact lives (e.g. `mavenCentral()` when published, or `mavenLocal()` after `mvn install` on your machine):
 
@@ -54,10 +54,10 @@ dependencies {
 }
 ```
 
-- **`compileOnly`** for `spigot-api` — same idea as Maven `provided`: the server supplies it; do **not** bundle it in your fat JAR.
-- **`implementation`** for PluginUpdateChecker — this and its transitive runtime deps (`gson`, `maven-artifact`) should end up **inside** your shaded plugin JAR.
+- **`compileOnly`** for `spigot-api` - same idea as Maven `provided`: the server supplies it; do **not** bundle it in your fat JAR.
+- **`implementation`** for PluginUpdateChecker - this and its transitive runtime deps (`gson`, `maven-artifact`) should end up **inside** your shaded plugin JAR.
 
-## Gradle (`build.gradle.kts` — Kotlin DSL)
+## Gradle (`build.gradle.kts` - Kotlin DSL)
 
 ```kotlin
 repositories {
@@ -96,7 +96,7 @@ After shading, **import the relocated packages** in your Java code.
 
 ## Maven (Shade Plugin)
 
-Example (versions are examples — use current releases):
+Example (versions are examples - use current releases):
 
 ```xml
 <plugin>
@@ -152,7 +152,7 @@ plugins {
 }
 ```
 
-**2. Configure `shadowJar`** — merge dependencies into the plugin JAR, strip the classifier so the output is your normal plugin artifact (adjust to match how you name/upload your build), and **relocate** packages:
+**2. Configure `shadowJar`** - merge dependencies into the plugin JAR, strip the classifier so the output is your normal plugin artifact (adjust to match how you name/upload your build), and **relocate** packages:
 
 ```gradle
 shadowJar {
@@ -166,7 +166,7 @@ shadowJar {
 tasks.build.dependsOn tasks.shadowJar
 ```
 
-**3. Kotlin DSL (`build.gradle.kts`)** — same idea:
+**3. Kotlin DSL (`build.gradle.kts`)** - same idea:
 
 ```kotlin
 plugins {
@@ -184,7 +184,7 @@ tasks.shadowJar {
 tasks.build { dependsOn(tasks.shadowJar) }
 ```
 
-Because **`spigot-api` is `compileOnly`**, Shadow does not bundle it into the fat JAR — same rule as Maven: only embed PluginUpdateChecker and its small transitive libs, not the server API.
+Because **`spigot-api` is `compileOnly`**, Shadow does not bundle it into the fat JAR - same rule as Maven: only embed PluginUpdateChecker and its small transitive libs, not the server API.
 
 If your project already uses another fat-JAR or remapping step (e.g. some Paperweight setups), follow that tool’s docs but keep the same **relocation patterns** as above.
 
