@@ -1,6 +1,4 @@
-# Events, callbacks, and built-in notifications
-
-## `PluginUpdateCheckEvent` (main thread)
+# `PluginUpdateCheckEvent` (main thread)
 
 Register like any Bukkit event. Fired after each **completed** check attempt.
 
@@ -13,16 +11,16 @@ Register like any Bukkit event. Fired after each **completed** check attempt.
 | `getLatestVersion()` | Resolved remote string on success; otherwise `null` |
 | `getRequestors()` | Immutable list; empty if silent check |
 
-## Callbacks
+# Callbacks
 
 - `setOnSuccess(UpdateSuccessCallback)` — main thread after a successful fetch; receives requestors + latest string.
 - `setOnFailure(Consumer<Throwable>)` — main thread after failure; default **`Throwable::printStackTrace`**. Passing `null` installs a no-op handler.
 
-## Built-in notifications (optional)
+# Built-in notifications (optional)
 
 One **global** `Listener` is registered **once per JVM** (first checker construction), using **that** plugin for `registerEvents`. If that plugin disables first while others still expect join handling, behavior is undefined; prefer a long-lived plugin or document initialization order.
 
-### Requestors (after a check)
+## Requestors (after a check)
 
 If `setNotifyRequestorsOnCheck(true)` (default) and the check had requestors:
 
@@ -31,15 +29,15 @@ If `setNotifyRequestorsOnCheck(true)` (default) and the check had requestors:
 
 `setNotifyRequestorsOnCheck(false)` turns this off (events/callbacks only).
 
-### Console “up to date”
+## Console “up to date”
 
 `setSuppressUpToDateConsoleMessage(true)` hides the console info line when you are already on the latest version (requestor flow).
 
-### Players “up to date”
+## Players “up to date”
 
 `setNotifyRequestorsWhenUpToDate(false)` stops the “running the latest version” chat line for players who **requested** the check. **Join** notifications never show that line.
 
-### Join
+## Join
 
 After **at least one** check has **completed** (success or failure):
 
