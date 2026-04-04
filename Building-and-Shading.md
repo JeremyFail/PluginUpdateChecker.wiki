@@ -1,6 +1,4 @@
-# Building and shading
-
-## Build this library
+# Build this library
 
 From the PluginUpdateChecker repository:
 
@@ -18,7 +16,7 @@ mvn clean install
 
 You can also use `mvn install:install-file` with the built JAR, or publish to Nexus / GitHub Packages.
 
-## Depend on the library from your plugin
+# Depend on the library from your plugin
 
 In your plugin’s `pom.xml` (adjust `version` to match this project):
 
@@ -83,6 +81,6 @@ Replace `your.plugin.lib.updatechecker` (and the other shaded patterns) with a p
 
 After shading, **import the relocated package** in your Java sources. The library logs a one-time warning if classes remain in the default `com.failprooftech.pluginupdatechecker` package (meaning relocation was skipped).
 
-## Spigot API stays `provided`
+# Spigot API stays `provided`
 
 Do **not** shade `spigot-api` into your plugin JAR. Keep it `provided` on the server. Embed this library and, if needed, its small transitive pieces (`gson`, `maven-artifact`) via shade.
