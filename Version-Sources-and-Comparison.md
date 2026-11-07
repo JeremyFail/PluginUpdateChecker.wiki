@@ -2,7 +2,7 @@
 
 | Constructor | Remote “latest” |
 |-------------|-----------------|
-| `PluginUpdateChecker(JavaPlugin, String githubOwnerRepo)` | GitHub Releases API: `tag_name` of the **first** release in the array. Empty array → `IOException` (“no GitHub release found”). |
+| `PluginUpdateChecker(JavaPlugin, String githubOwnerRepo)` | GitHub Releases API: `tag_name` of the **latest** release by default (not including pre-releases, unless you `setIncludeGitHubPrereleases(true)`). Empty array → `IOException` (“no GitHub release found”). |
 | `PluginUpdateChecker(JavaPlugin, URL plainTextVersionUrl)` | HTTP GET; **first non-empty line** after trim. |
 | `PluginUpdateChecker(JavaPlugin, RemoteVersionSupplier)` | Your code; may throw `IOException`. **Must not** use the Bukkit API (runs on an async thread). |
 
