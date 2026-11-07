@@ -10,7 +10,7 @@ Register like any Bukkit event. Fired after each **completed** check attempt.
 | `getInstalledVersion()` | Version used for comparison |
 | `getLatestVersion()` | Resolved remote string on success; otherwise `null` |
 | `getRequestors()` | Immutable list; empty if silent check |
-| `setIncludeGitHubPrereleases()` | Whether pre-releases will be included when checking for updates |
+| `setIncludeGitHubPrereleases()` | (On the `PluginUpdateChecker`, not the event) Whether pre-releases will be included when checking for updates |
 
 # Callbacks
 
