@@ -32,7 +32,7 @@ Adjust `version` to match this project (`pom.xml`).
 <dependency>
     <groupId>com.failprooftech</groupId>
     <artifactId>plugin-update-checker</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.1</version>
 </dependency>
 ```
 
@@ -50,7 +50,7 @@ repositories {
 
 dependencies {
     compileOnly 'org.spigotmc:spigot-api:1.20.4-R0.1-SNAPSHOT'
-    implementation 'com.failprooftech:plugin-update-checker:1.0.0'
+    implementation 'com.failprooftech:plugin-update-checker:1.1.1'
 }
 ```
 
@@ -68,17 +68,17 @@ repositories {
 
 dependencies {
     compileOnly("org.spigotmc:spigot-api:1.20.4-R0.1-SNAPSHOT")
-    implementation("com.failprooftech:plugin-update-checker:1.0.0")
+    implementation("com.failprooftech:plugin-update-checker:1.1.1")
 }
 ```
 
 ## JAR on disk (no Maven coordinates)
 
-If you only have `plugin-update-checker-1.0.0.jar` in `libs/`:
+If you only have `plugin-update-checker-1.1.1.jar` in `libs/`:
 
 ```gradle
 dependencies {
-    implementation files('libs/plugin-update-checker-1.0.0.jar')
+    implementation files('libs/plugin-update-checker-1.1.1.jar')
 }
 ```
 
