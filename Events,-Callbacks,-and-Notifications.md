@@ -15,7 +15,7 @@ Register like any Bukkit event. Fired after each **completed** check attempt.
 # Callbacks
 
 - `setOnSuccess(UpdateSuccessCallback)` — main thread after a successful fetch; receives requestors + latest string.
-- `setOnFailure(Consumer<Throwable>)` — main thread after failure; default **`Throwable::printStackTrace`**. Passing `null` installs a no-op handler.
+- `setOnFailure(Consumer<Throwable>)` — main thread after failure; default is a short plugin-logger warning (error message / simple class name), no stack dump. Passing `null` installs a no-op handler.
 
 # Built-in notifications (optional)
 
